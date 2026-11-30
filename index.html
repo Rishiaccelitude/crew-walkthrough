@@ -1,261 +1,73 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Crew Walkthrough</title>
-</head>
-<body>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crew</title>
+<meta name="description" content="A workout pact with your friends. Commit to your week, let Apple Health verify it, settle up when someone slips.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500&display=swap">
 <style>
-  :root{
-    --paper:#F7FAF7; --surface:#FFFFFF; --ink:#16211B; --muted:#5B6A61;
-    --line:rgba(22,33,27,.14); --line-soft:rgba(22,33,27,.07);
-    --green:#178A4C; --green-soft:rgba(23,138,76,.12);
-    --gold:#A8740F; --chipbg:rgba(22,33,27,.06);
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --paper:#0F1613; --surface:#161F1A; --ink:#E7EFE9; --muted:#9BAAA0;
-      --line:rgba(231,239,233,.18); --line-soft:rgba(231,239,233,.08);
-      --green:#3ED47E; --green-soft:rgba(62,212,126,.14);
-      --gold:#E8B04B; --chipbg:rgba(231,239,233,.09);
-    }
-  }
-  :root[data-theme="dark"]{
-    --paper:#0F1613; --surface:#161F1A; --ink:#E7EFE9; --muted:#9BAAA0;
-    --line:rgba(231,239,233,.18); --line-soft:rgba(231,239,233,.08);
-    --green:#3ED47E; --green-soft:rgba(62,212,126,.14);
-    --gold:#E8B04B; --chipbg:rgba(231,239,233,.09);
-  }
-  *{box-sizing:border-box}
-  body{background:var(--paper); color:var(--ink);
-    font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.6; margin:0}
-  .wrap{max-width:62rem; margin:0 auto; padding:3.5rem 1.5rem 6rem}
-  h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif; line-height:1.08; text-wrap:balance; margin:0; text-transform:uppercase}
-  h1{font-size:3.6rem; font-weight:700}
-  h2{font-size:1.8rem; font-weight:600; margin-bottom:.3rem}
-  .eyebrow{font-family:"IBM Plex Mono",monospace; font-size:.72rem; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--green); margin-bottom:.3rem}
-  .lede{font-size:1.1rem; color:var(--muted); max-width:42rem}
-  section{margin-top:3.5rem; border-top:1px solid var(--line); padding-top:1.6rem}
-  .flow{display:grid; grid-template-columns:minmax(16rem,22rem) 1fr; gap:2rem; align-items:start}
-  @media (max-width:760px){ .flow{grid-template-columns:1fr} h1{font-size:2.6rem} }
-  .shots{display:flex; gap:1.2rem; flex-wrap:wrap}
-  figure{margin:0}
-  figure img{width:250px; max-width:100%; border-radius:26px; border:1px solid var(--line);
-    box-shadow:0 10px 30px rgba(0,0,0,.10); display:block}
-  figcaption{font-family:"IBM Plex Mono",monospace; font-size:.7rem; letter-spacing:.08em;
-    text-transform:uppercase; color:var(--muted); margin-top:.5rem; text-align:center}
-  p{margin:.6rem 0}
-  ul{padding-left:1.1rem; margin:.6rem 0}
-  li{margin:.35rem 0}
-  li::marker{color:var(--green)}
-  .id{font-family:"IBM Plex Mono",monospace; font-size:.75rem; background:var(--chipbg);
-      padding:.08rem .38rem; border-radius:.25rem; white-space:nowrap}
-  .check{background:var(--surface); border:1px solid var(--line); border-radius:14px;
-    padding: .9rem 1.1rem; margin-top:.9rem}
-  .check b{font-family:"Barlow Condensed",sans-serif; text-transform:uppercase; letter-spacing:.05em; font-size:.95rem; color:var(--gold)}
-  .muted{color:var(--muted)}
-  footer{margin-top:4rem; border-top:1px solid var(--line); padding-top:1rem; font-size:.82rem; color:var(--muted)}
-  a{color:var(--green)}
-  .notes{font-size:.9rem}
-</style>
-
+:root{--paper:#F4EEE1;--card:#FCF8EF;--ink:#2E251A;--ink2:#7E6F5C;--sage:#47663E;--line:rgba(46,37,26,.12);--shadow:rgba(46,37,26,.14)}
+@media (prefers-color-scheme:dark){:root{--paper:#17120C;--card:#221B13;--ink:#F1EADC;--ink2:#AB9C86;--sage:#A3C58F;--line:rgba(241,234,220,.13);--shadow:rgba(0,0,0,.45)}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+header{text-align:center;padding:14vh 28px 10vh}
+header img.icon{width:104px;height:104px;border-radius:24px;box-shadow:0 12px 32px var(--shadow)}
+header h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(52px,12vw,104px);letter-spacing:-.03em;margin:.28em 0 .1em}
+header p{font-size:clamp(17px,2.4vw,21px);color:var(--ink2);max-width:30ch;margin:0 auto}
+header .tf{display:inline-block;margin-top:2.2em;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);border:1px solid var(--line);border-radius:999px;padding:9px 18px}
+.scene{display:grid;grid-template-columns:1fr 1.15fr;gap:5vw;align-items:center;padding:9vh 0;border-top:1px solid var(--line)}
+.scene:nth-child(even){grid-template-columns:1.15fr 1fr}
+.scene:nth-child(even) .words{order:2}
+.words h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(28px,4.4vw,44px);letter-spacing:-.02em;line-height:1.08}
+.words p{color:var(--ink2);font-size:clamp(16px,2vw,19px);margin-top:.6em;max-width:26ch}
+.phones{display:flex;gap:4%;justify-content:center}
+.phones img{width:100%;max-width:230px;border-radius:26px;border:1px solid var(--line);box-shadow:0 18px 40px var(--shadow)}
+footer{text-align:center;color:var(--ink2);font-size:14px;padding:12vh 28px 9vh;border-top:1px solid var(--line)}
+footer a{color:var(--sage)}
+@media (max-width:720px){
+  .scene,.scene:nth-child(even){grid-template-columns:1fr;gap:3.5vh;padding:7vh 0;text-align:center}
+  .scene:nth-child(even) .words{order:0}
+  .words p{margin-left:auto;margin-right:auto}
+  .phones img{max-width:210px}
+}
+</style></head><body>
 <div class="wrap">
-  <div class="eyebrow">For review · Nov 25, 2026 · rev 3 “Playful Calm” · real simulator captures</div>
-  <h1>Crew Walkthrough</h1>
-  <p class="lede">Every screen and state after the rev-3 redesign — plain day circles with letters above (green done, red missed, blue planned), iMessage-style chat, one settings page, Monday auto-lock weeks, admin-approved rule changes. All real captures of the running app. Reply with feedback per section number (e.g. "3: make the stake chips bigger") and it goes straight into the build. </p>
-
-  <section>
-    <div class="eyebrow">1 · First run</div>
-    <div class="flow">
-      <div>
-        <h2>Welcome → you → health</h2>
-        <p>Three screens, then done. Sign in with Apple, your name, the honest Health ask — workouts pull automatically; hand-typed entries never count, anywhere.</p>
-        <ul class="notes">
-          <li>Skipping Health leaves a working app with a connect banner.</li>
-          <li>Google sign-in is fully built (PKCE, no SDK) — the button appears the moment the OAuth client id is pasted into project.yml (TESTFLIGHT.md step). Shown here with a test id.</li>
-        </ul>
-        <div class="check"><b>Verified</b> — Onboarding UI test drives the full flow against the live server.</div>
-      </div>
-      <div class="shots">
-        <figure><img src="shots/01-welcome.png" alt="Welcome"><figcaption>Welcome</figcaption></figure>
-        <figure><img src="shots/welcome-google.png" alt="Welcome with Google configured"><figcaption>With Google configured</figcaption></figure>
-        <figure><img src="shots/21-you.png" alt="Your name"><figcaption>Your name</figcaption></figure>
-        <figure><img src="shots/22-health.png" alt="The health ask"><figcaption>The health ask</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="eyebrow">2 · The opening choice</div>
-    <div class="flow">
-      <div>
-        <h2>One crew. Two paths in.</h2>
-        <p>No crew yet → this is the whole screen. One crew at a time; once you're in, the crew IS the app.</p>
-        <ul class="notes">
-          <li>Create or join while already in a crew → refused server-side.</li>
-          <li>Account (top-left): photo, name, Venmo + Zelle handles. Streaks live in the weekly recap now.</li>
-        </ul>
-      </div>
-      <div class="shots">
-        <figure><img src="shots/02-home.png" alt="Landing"><figcaption>Landing</figcaption></figure>
-        <figure><img src="shots/14-home-dark.png" alt="Landing · dark"><figcaption>Landing · dark</figcaption></figure>
-        <figure><img src="shots/12-profile.png" alt="Account"><figcaption>Account</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="eyebrow">3 · Create a crew</div>
-    <div class="flow">
-      <div>
-        <h2>Identity, then the contract</h2>
-        <p>Name, an optional crew photo (the monogram carries it until then), color, the crew clock — then the group's rules with every default pre-chosen: stake chips, 20/30/40 minimum, passes. Weeks are always Mon–Sun and lock themselves Monday — nothing to configure.</p>
-        <ul class="notes">
-          <li>Calorie floor and stacking live behind one disclosure.</li>
-          <li>Any rule can be changed later by request → admin approval (section 8).</li>
-        </ul>
-        <div class="check"><b>Verified</b> — CreateCrew UI test builds a crew with untouched defaults.</div>
-      </div>
-      <div class="shots">
-        <figure><img src="shots/03-create.png" alt="Identity"><figcaption>Identity</figcaption></figure>
-        <figure><img src="shots/04-contract.png" alt="The contract"><figcaption>The contract</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="eyebrow">4 · Join a crew</div>
-    <div class="flow">
-      <div>
-        <h2>The stake before the yes</h2>
-        <p>Paste the invite (or tap the link) → the full contract shows, stake first, before any Join button. Joining mid-week makes you a spectator until Monday.</p>
-        <div class="check"><b>Verified</b> — JoinCrew UI test: preview shows $20 before accept; spectator state lands in crew details.</div>
-      </div>
-      <div class="shots">
-        <figure><img src="shots/15-join.png" alt="Invite entry"><figcaption>Invite entry</figcaption></figure>
-        <figure><img src="shots/16-join-preview.png" alt="Preview — contract first"><figcaption>Preview — contract first</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="eyebrow">5 · Commit & lock</div>
-    <div class="flow">
-      <div>
-        <h2>Your week, your terms</h2>
-        <p>Pick specific days (those days then must happen) or stay flexible with a count. Editable all week, frozen the moment Monday starts — the lock posts to the chat naming who's in.</p>
-        <ul class="notes">
-          <li>No commitment by lock → last week's rolls over, announced.</li>
-          <li>Specific days show as outlined letters; a committed day you miss goes red.</li>
-        </ul>
-        <div class="check"><b>Verified</b> — CommitFlow UI test: commit → lock → workout fills the strip live.</div>
-      </div>
-      <div class="shots">
-        <figure><img src="shots/05-commit.png" alt="Commit sheet"><figcaption>Commit sheet</figcaption></figure>
-        <figure><img src="shots/18-days.png" alt="Specific days, live"><figcaption>Specific days, live</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="eyebrow">6 · The week — chat is home</div>
-    <div class="flow">
-      <div>
-        <h2>Workouts post themselves</h2>
-        <p>One slim strip of circles up top (letters above: green done, red missed, blue planned); the chat owns the rest, iMessage-style — yours right in the crew color, everyone else left with avatars. The moment Health syncs a qualifying workout the circle springs green and a colorful type-tile card lands in the chat — attributed like a message: their avatar, their name, the time it posted (yours sit on the right). The + next to the message box adds photos or syncs workouts on demand.</p>
-        <ul class="notes">
-          <li>Flexible lives on the same 7 days — and turns red the moment the target is out of reach.</li>
-          <li>Tap the strip for your full week + pass play; auto-sync can be turned off in your settings.</li>
-          <li>Reactions, photos, delete-your-own; system cards are permanent.</li>
-        </ul>
-        <div class="check"><b>Verified</b> — Chat UI test: a second user's messages land live both ways over the websocket; FakeHealth test flips today green from a synced run.</div>
-      </div>
-      <div class="shots">
-        <figure><img src="shots/06-chat.png" alt="The crew"><figcaption>The crew</figcaption></figure>
-        <figure><img src="shots/13-chat-dark.png" alt="Dark"><figcaption>Dark</figcaption></figure>
-        <figure><img src="shots/19-doomed.png" alt="Out of reach — reds"><figcaption>Out of reach — reds</figcaption></figure>
-        <figure><img src="shots/07-member.png" alt="A member's week"><figcaption>A member's week</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="eyebrow">7 · Your group, one tap</div>
-    <div class="flow">
-      <div>
-        <h2>Everyone's week vs their goal</h2>
-        <p>Top-right opens the ONE crew page: who's in, each person against their own goal, every group rule in one card with a 🔒 (changes start Monday), your personal settings (days + auto-sync), the ledger and past weeks.</p>
-      </div>
-      <div class="shots">
-        <figure><img src="shots/08-details.png" alt="Crew details"><figcaption>Crew details</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="eyebrow">8 · Changing the rules</div>
-    <div class="flow">
-      <div>
-        <h2>Request → chat → admin approves</h2>
-        <p>Anyone requests a change; it posts to the chat. The admin approves or declines — and the admin's own changes auto-approve but still post publicly. Everything starts the next Monday; nothing ever changes mid-week. One open request at a time.</p>
-        <div class="check"><b>Verified</b> — Two Governance UI tests: the admin's change auto-applies for Monday; a member request is approved live from the banner.</div>
-      </div>
-      <div class="shots">
-        <figure><img src="shots/17-propose.png" alt="Propose a change"><figcaption>Request a change</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="eyebrow">9 · Week end</div>
-    <div class="flow">
-      <div>
-        <h2>The recap lands in the chat</h2>
-        <p>Monday morning: the recap is the one loud card in the stream — a full-width hero with everyone's consistency bar in their own color, kept/broke verdicts, the crew-streak pill, and the exact charges, cent-split deterministically. Settle by Venmo (amount prefilled) or Zelle (handle copied); mark paid, they confirm. A perfect week plays the celebration, once.</p>
-        <ul class="notes">
-          <li>Everyone kept → streak +1, milestones at 4 / 10 / 26 / 52 — and a mute-proof "🔥 PERFECT WEEK" push to the whole crew.</li>
-          <li>Mixed week → personal pushes: keepers get "💪 You kept your week" (plus their own in-app moment on next open); breakers get the exact bill.</li>
-          <li>Everyone broke → no money moves, streak resets, kind copy.</li>
-          <li>Gentle nags every 3 days, three times, then silence.</li>
-        </ul>
-        <div class="check"><b>Verified</b> — Settlement UI test runs the whole loop; Celebration test proves once-only; stake math is property-tested.</div>
-      </div>
-      <div class="shots">
-        <figure><img src="shots/09-summary.png" alt="Recap in the chat"><figcaption>Recap in the chat</figcaption></figure>
-        <figure><img src="shots/10-ledger.png" alt="Ledger + settle"><figcaption>Ledger + settle</figcaption></figure>
-        <figure><img src="shots/11-celebrate.png" alt="Perfect week"><figcaption>Perfect week</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="eyebrow">10 · The UI kit</div>
-    <div class="flow">
-      <div>
-        <h2>Every component, every state</h2>
-        <p>The design-system catalog the app is built from — day circles, strips, cards, banners, the widget. Feedback on any piece lands everywhere at once.</p>
-      </div>
-      <div class="shots">
-        <figure><img src="shots/20-kit.png" alt="Component catalog"><figcaption>Component catalog</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="eyebrow">Status</div>
-    <h2>Where it stands</h2>
-    <p><b>Ready for friends.</b> 92 server tests + 11 UI flows run on every push — including a fairness suite built on the premise that the admin must not be able to get away with anything: kicking a keeper or deleting your account mid-week still produces the verdict and the debt; account deletion leaves the crew properly, anonymizes you to "Departed member", and keeps the money intact; every rule change pushes to the whole crew (mute or not); one pending request per crew is enforced by the database; the 10-member cap is race-proof; and signing in with Apple on one day and Google the next lands in the same account.</p>
-    <p>RELEASE.md is now the TestFlight gate — automated checks on the actual archive (prod URLs baked in, versions matched app↔widget, privacy manifest present, zero localhost references, clean cold launch with no debug chrome). The gate already caught and fixed two real blockers. What's left is purely credentials: the App Store Connect app record + API key, then <span class="id">fly deploy</span> (TESTFLIGHT.md).</p>
-    <p class="muted">Repo: github.com/Rishiaccelitude/crew · TESTPLAN.md has the full flow matrix.</p>
-  </section>
-
-  <footer>Crew · complete flow & UI review · iPhone 17 Pro simulator, iOS 26.4 · reply with section numbers to request changes</footer>
+  <header>
+    <img class="icon" src="shots/icon.jpg" alt="Crew app icon">
+    <h1>Crew</h1>
+    <p>A workout pact with your friends.</p>
+    <span class="tf">On TestFlight</span>
+  </header>
+  <section class="scene">
+  <div class="words"><h2>A pact with your crew</h2><p>You and a few friends pick the days you’ll work out this week.</p></div>
+  <div class="phones"><img loading="lazy" src="shots/00-intro.jpg" alt=""></div>
+</section>
+<section class="scene">
+  <div class="words"><h2>Set the stakes</h2><p>A charge for every committed day you miss. Perfect weeks split the pot.</p></div>
+  <div class="phones"><img loading="lazy" src="shots/06-create-crew-contract.jpg" alt=""></div>
+</section>
+<section class="scene">
+  <div class="words"><h2>Commit your week</h2><p>Specific days or a flexible count. It locks Monday.</p></div>
+  <div class="phones"><img loading="lazy" src="shots/08-commit-sheet-days.jpg" alt=""><img loading="lazy" src="shots/10-crew-home-committed.jpg" alt=""></div>
+</section>
+<section class="scene">
+  <div class="words"><h2>Apple Health keeps it honest</h2><p>Only real workouts count. No self-reporting.</p></div>
+  <div class="phones"><img loading="lazy" src="shots/21-apple-health-ask.jpg" alt=""><img loading="lazy" src="shots/11-crew-home-live-week-workout-card.jpg" alt=""></div>
+</section>
+<section class="scene">
+  <div class="words"><h2>The group chat is home</h2><p>Workouts, wins and trash talk, all in one thread.</p></div>
+  <div class="phones"><img loading="lazy" src="shots/13-chat-my-bubble.jpg" alt=""></div>
+</section>
+<section class="scene">
+  <div class="words"><h2>Settle up</h2><p>Miss a day, pay the crew — one tap to Venmo.</p></div>
+  <div class="phones"><img loading="lazy" src="shots/20-summary-card.jpg" alt=""><img loading="lazy" src="shots/23-ledger-venmo-settle.jpg" alt=""></div>
+</section>
+<section class="scene">
+  <div class="words"><h2>Build a streak</h2><p>Count the workouts you’ve strung together with no miss.</p></div>
+  <div class="phones"><img loading="lazy" src="shots/18-crew-details-bottom.jpg" alt=""></div>
+</section>
+  <footer>Made for small crews who’d rather not skip. · <a href="privacy.html">Privacy</a></footer>
 </div>
-
-</body>
-</html>
+</body></html>
