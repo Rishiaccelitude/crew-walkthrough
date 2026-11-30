@@ -2,72 +2,153 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crew</title>
-<meta name="description" content="A workout pact with your friends. Commit to your week, let Apple Health verify it, settle up when someone slips.">
+<meta name="description" content="A workout pact with your friends. Commit to your week, let Apple Health verify it, and settle up when someone slips.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--paper:#F4EEE1;--card:#FCF8EF;--ink:#2E251A;--ink2:#7E6F5C;--sage:#47663E;--line:rgba(46,37,26,.12);--shadow:rgba(46,37,26,.14)}
-@media (prefers-color-scheme:dark){:root{--paper:#17120C;--card:#221B13;--ink:#F1EADC;--ink2:#AB9C86;--sage:#A3C58F;--line:rgba(241,234,220,.13);--shadow:rgba(0,0,0,.45)}}
+:root{
+  --paper:#F3EDE0; --paper2:#EDE5D4; --card:#FCF9F1; --ink:#2B2117; --ink2:#7C6C57;
+  --sage:#46643D; --sage-ink:#375030; --terra:#C06A43; --gold:#C79A3E;
+  --line:rgba(43,33,23,.11); --shadow:rgba(43,33,23,.16);
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#15110B; --paper2:#1C160F; --card:#221B12; --ink:#F2EBDC; --ink2:#A8987F;
+  --sage:#9FC187; --sage-ink:#B9D3A4; --terra:#DB8A61; --gold:#D9B45E;
+  --line:rgba(242,235,220,.12); --shadow:rgba(0,0,0,.5);
+}}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
-header{text-align:center;padding:14vh 28px 10vh}
-header img.icon{width:104px;height:104px;border-radius:24px;display:block;
-  background:#FCF8EF;padding:0;
-  box-shadow:0 12px 32px var(--shadow);
-  outline:1px solid var(--line);outline-offset:0}
-/* A light plate behind the icon so it never dissolves into a dark header. */
-header .iconwrap{display:inline-flex;padding:14px;border-radius:30px;background:#FCF8EF;
-  box-shadow:0 14px 38px var(--shadow)}
-@media (prefers-color-scheme:dark){header .iconwrap{background:#2A2117}
-  header img.icon{outline-color:rgba(241,234,220,.18)}}
-header h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(52px,12vw,104px);letter-spacing:-.03em;margin:.28em 0 .1em}
-header p{font-size:clamp(17px,2.4vw,21px);color:var(--ink2);max-width:30ch;margin:0 auto}
-header .tf{display:inline-block;margin-top:2.2em;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);border:1px solid var(--line);border-radius:999px;padding:9px 18px}
-.scene{display:grid;grid-template-columns:1fr 1.15fr;gap:5vw;align-items:center;padding:9vh 0;border-top:1px solid var(--line)}
-.scene:nth-child(even){grid-template-columns:1.15fr 1fr}
-.scene:nth-child(even) .words{order:2}
-.words h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(28px,4.4vw,44px);letter-spacing:-.02em;line-height:1.08}
-.words p{color:var(--ink2);font-size:clamp(16px,2vw,19px);margin-top:.6em;max-width:26ch}
-.phones{display:flex;gap:4%;justify-content:center}
-.phones img{width:100%;max-width:230px;border-radius:26px;border:1px solid var(--line);box-shadow:0 18px 40px var(--shadow)}
-footer{text-align:center;color:var(--ink2);font-size:14px;padding:12vh 28px 9vh;border-top:1px solid var(--line)}
-footer a{color:var(--sage)}
-@media (max-width:720px){
-  .scene,.scene:nth-child(even){grid-template-columns:1fr;gap:3.5vh;padding:7vh 0;text-align:center}
-  .scene:nth-child(even) .words{order:0}
-  .words p{margin-left:auto;margin-right:auto}
-  .phones img{max-width:210px}
+body{background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:saturate(1.3) blur(10px);
+  background:color-mix(in srgb, var(--paper) 82%, transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:21px;letter-spacing:-.01em}
+.brand img{width:30px;height:30px;border-radius:8px;display:block}
+.btn{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:15px;text-decoration:none;
+  padding:10px 18px;border-radius:999px;background:var(--sage);color:#F7F3E8;border:1px solid transparent;white-space:nowrap}
+@media (prefers-color-scheme:dark){.btn{color:#14110B}}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.04)}
+
+/* hero */
+header{padding:72px 0 40px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sage-ink)}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(42px,6.4vw,74px);line-height:1.02;letter-spacing:-.025em;margin:.26em 0 .32em;text-wrap:balance}
+.hero p.lede{font-size:clamp(17px,2.1vw,20px);color:var(--ink2);max-width:40ch}
+.cta{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hero-art{position:relative;display:flex;justify-content:center}
+.hero-art img{width:100%;max-width:278px;border-radius:30px;border:1px solid var(--line);
+  box-shadow:0 30px 70px -18px var(--shadow)}
+.hero-art::before{content:"";position:absolute;inset:-6% -10% -14% -10%;
+  background:radial-gradient(60% 50% at 50% 42%, color-mix(in srgb,var(--terra) 16%, transparent), transparent 70%);z-index:-1}
+
+/* trust strip */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper2)}
+.trust .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;padding:18px 24px;justify-content:center;
+  font-size:14.5px;color:var(--ink2)}
+.trust b{color:var(--ink);font-weight:600}
+
+/* features */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,84px);align-items:center;padding:clamp(56px,9vw,104px) 0}
+.feat:nth-child(even) .copy{order:2}
+.feat .copy .num{font-family:Fraunces,Georgia,serif;font-size:15px;color:var(--terra);font-weight:600}
+.feat .copy h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(27px,3.6vw,38px);line-height:1.1;letter-spacing:-.02em;margin:.3em 0 .35em;text-wrap:balance}
+.feat .copy p{color:var(--ink2);font-size:clamp(15.5px,1.7vw,17.5px);max-width:34ch}
+.shots{display:flex;gap:16px;justify-content:center}
+.shots img{width:100%;max-width:222px;border-radius:26px;border:1px solid var(--line);box-shadow:0 22px 50px -20px var(--shadow)}
+.feat + .feat{border-top:1px solid var(--line)}
+
+/* closing */
+.close{text-align:center;padding:clamp(64px,10vw,120px) 0 clamp(40px,7vw,80px)}
+.close h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(30px,5vw,52px);letter-spacing:-.02em;margin-bottom:.5em}
+.close p{color:var(--ink2);max-width:34ch;margin:0 auto 1.6em}
+
+footer{border-top:1px solid var(--line);background:var(--paper2)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:26px 24px;color:var(--ink2);font-size:13.5px}
+footer a{color:var(--sage-ink);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media (max-width:760px){
+  header{padding:40px 0 8px}
+  .hero{grid-template-columns:1fr;gap:34px;text-align:center}
+  .hero p.lede{margin-left:auto;margin-right:auto}
+  .cta{justify-content:center}
+  .hero-art{order:-1}
+  .feat,.feat:nth-child(even) .copy{grid-template-columns:1fr;order:0}
+  .feat{gap:26px;text-align:center}
+  .feat .copy p{margin-left:auto;margin-right:auto}
+  nav .btn.ghost{display:none}
 }
 </style></head><body>
-<div class="wrap">
-  <header>
-    <span class="iconwrap"><img class="icon" src="shots/icon.png" alt="Crew app icon"></span>
-    <h1>Crew</h1>
-    <p>A workout pact with your friends.</p>
-    <span class="tf">On TestFlight</span>
-  </header>
-  <section class="scene">
-  <div class="words"><h2>A pact with your crew</h2><p>You and a few friends — one crew, one week, everyone in.</p></div>
-  <div class="phones"><img loading="lazy" src="shots/p4-home.png" alt="Crew home with four members and their week"></div>
-</section>
-<section class="scene">
-  <div class="words"><h2>Set the stakes</h2><p>A charge for every committed day you miss. Perfect weeks split the pot.</p></div>
-  <div class="phones"><img loading="lazy" src="shots/06-create-crew-contract.png" alt="Set the weekly contract"></div>
-</section>
-<section class="scene">
-  <div class="words"><h2>Commit your week</h2><p>Specific days or a flexible count. Change them anytime — it applies next week.</p></div>
-  <div class="phones"><img loading="lazy" src="shots/08-commit-sheet-days.png" alt="Pick your days"><img loading="lazy" src="shots/09-commit-sheet-flexible.png" alt="Or a flexible count"></div>
-</section>
-<section class="scene">
-  <div class="words"><h2>Apple Health keeps it honest</h2><p>Apple Watch, Garmin, any device — real recorded workouts only, never self-reported.</p></div>
-  <div class="phones"><img loading="lazy" src="shots/21-apple-health-ask.png" alt="Connect Apple Health"><img loading="lazy" src="shots/11-crew-home-live-week-workout-card.png" alt="A verified Apple Watch workout"></div>
-</section>
-<section class="scene">
-  <div class="words"><h2>Settle up, together</h2><p>Miss a day, pay the crew — one tap to Venmo. Streaks show who’s on a roll.</p></div>
-  <div class="phones"><img loading="lazy" src="shots/p4-recap.png" alt="The weekly recap with money and streaks"><img loading="lazy" src="shots/p4-details2.png" alt="Each member’s week and streak"></div>
-</section>
-  <footer>Made for small crews who’d rather not skip. · <a href="privacy.html">Privacy</a></footer>
-</div>
+
+<nav><div class="wrap">
+  <span class="brand"><img src="shots/icon.png" alt="">Crew</span>
+  <a class="btn" href="https://testflight.apple.com/join/Qgs6CjYx">Get on TestFlight</a>
+</div></nav>
+
+<header><div class="wrap"><div class="hero">
+  <div>
+    <span class="eyebrow">On TestFlight · iPhone</span>
+    <h1>A pact with your crew.</h1>
+    <p class="lede">Commit to the days you’ll train. Apple Health proves it — no screenshots, no honor system. Miss one, you owe the group.</p>
+    <div class="cta">
+      <a class="btn" href="https://testflight.apple.com/join/Qgs6CjYx">Get on TestFlight</a>
+      <a class="btn ghost" href="#how">See how it works</a>
+    </div>
+  </div>
+  <div class="hero-art"><img src="shots/p4-home.png" alt="The Crew home screen with four friends and their week"></div>
+</div></div></header>
+
+<div class="trust"><div class="wrap">
+  <span><b>Apple Watch, Garmin,</b> any device</span>
+  <span><b>No manual entries</b> — ever</span>
+  <span>Settle up on <b>Venmo</b></span>
+  <span>Small crews, <b>up to 5</b></span>
+</div></div>
+
+<main class="wrap" id="how">
+
+  <section class="feat">
+    <div class="copy"><span class="num">01</span><h2>Set the stakes together</h2>
+      <p>Name the crew and agree on the terms — a charge for every committed day someone misses. Perfect weeks split the pot.</p></div>
+    <div class="shots"><img src="shots/06-create-crew-contract.png" alt="Setting the weekly contract"></div>
+  </section>
+
+  <section class="feat">
+    <div class="copy"><span class="num">02</span><h2>Lock in your week</h2>
+      <p>Pick specific days or a flexible count. Change them whenever you like — it always applies to next week, never the one you’re in.</p></div>
+    <div class="shots"><img src="shots/08-commit-sheet-days.png" alt="Choosing your days"><img src="shots/09-commit-sheet-flexible.png" alt="Or a flexible target"></div>
+  </section>
+
+  <section class="feat">
+    <div class="copy"><span class="num">03</span><h2>Your watch does the proof</h2>
+      <p>Finish a real workout and it flows in through Apple Health and turns the day green. Only recorded workouts count — typed-in ones never do.</p></div>
+    <div class="shots"><img src="shots/11-crew-home-live-week-workout-card.png" alt="A verified workout on the home screen"><img src="shots/21-apple-health-ask.png" alt="Connecting Apple Health"></div>
+  </section>
+
+  <section class="feat">
+    <div class="copy"><span class="num">04</span><h2>Settle up, together</h2>
+      <p>Every week closes with a recap: who kept their word, who owes, and the streaks in play. One tap pays the crew on Venmo.</p></div>
+    <div class="shots"><img src="shots/p4-recap.png" alt="The weekly recap with money and streaks"><img src="shots/p4-details2.png" alt="Each member’s week and streak"></div>
+  </section>
+
+</main>
+
+<section class="close"><div class="wrap">
+  <h2>Round up your crew.</h2>
+  <p>It’s more fun when it costs something. Grab the beta and send the first invite.</p>
+  <a class="btn" href="https://testflight.apple.com/join/Qgs6CjYx">Get on TestFlight</a>
+</div></section>
+
+<footer><div class="wrap">
+  <span class="brand"><img src="shots/icon.png" alt="">Crew</span>
+  <span>Made for small crews who’d rather not skip.</span>
+  <span><a href="privacy.html">Privacy</a> · Not affiliated with Apple Inc.</span>
+</div></footer>
+
 </body></html>
