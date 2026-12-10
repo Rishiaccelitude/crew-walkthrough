@@ -52,6 +52,14 @@ a{color:inherit}
 .copy h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(26px,3.3vw,36px);line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
 .copy p{color:var(--ink2);font-size:clamp(15.5px,1.7vw,17.5px);max-width:32ch;margin:.55em 0 0}
 
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 0}
+.steps li{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--ink);border-radius:16px;
+  padding:14px 16px;box-shadow:0 4px 0 var(--ink);font-weight:500;font-size:15.5px}
+.steps b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sage);color:#F7F3E8;
+  font-family:Fraunces,Georgia,serif;font-weight:600;font-size:16px}
+@media (prefers-color-scheme:dark){.steps b{color:#15110B}}
+.eyebrow{display:block;font-size:12.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
+
 .end{text-align:center;padding:clamp(60px,9vw,108px) 0 70px}
 .end h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(30px,5vw,50px);letter-spacing:-.02em}
 .end p{color:var(--ink2);margin:.6em auto 1.7em;max-width:30ch}
@@ -65,7 +73,11 @@ footer a{color:var(--sage2);text-decoration:none} footer a:hover{text-decoration
   .hero{grid-template-columns:1fr;gap:32px;text-align:center;padding:28px 0 8px}
   .hero p{margin-left:auto;margin-right:auto}
   .btns{justify-content:center}
-  .show{order:-1}
+  .hero .show img{max-width:250px}
+  .steps{grid-template-columns:1fr;gap:10px;margin-top:26px}
+  /* One phone per step on a small screen: big enough to actually read. */
+  .show.two img{max-width:250px}
+  .show.two img:nth-of-type(2){display:none}
   .row,.row:nth-child(even) .copy{grid-template-columns:1fr;order:0}
   .row{gap:26px;text-align:center}
   .copy p{margin-left:auto;margin-right:auto}
@@ -82,33 +94,41 @@ footer a{color:var(--sage2);text-decoration:none} footer a:hover{text-decoration
   <section class="hero">
     <div>
       <h1>The workout pact, based on showing up.</h1>
-      <p>Commit to your workout schedule, each workout missed gets added to the pot.</p>
+      <p>Pick your workout days with friends. Your watch proves you showed up. Miss a day and you pay the friends who did not.</p>
       <div class="btns">
         <a class="btn" href="https://testflight.apple.com/join/Qgs6CjYx">Get on TestFlight</a>
         <span class="scanline"><img loading="lazy" decoding="async" src="qr.svg" alt="Scan to join the beta">Scan to join<br>the beta</span>
       </div>
     </div>
-    <div class="show"><span class="blob b-sage"></span><img loading="lazy" decoding="async" src="shots/p4-recap.q.jpg" alt="The crew chat: a verified workout and the settled week recap"></div>
+    <div class="show"><span class="blob b-sage"></span><img fetchpriority="high" decoding="async" src="shots/p4-recap.q.jpg" alt="The week settled: who kept it, who broke it, and who pays whom"></div>
   </section>
 </div>
 
 <div class="wrap">
+  <ol class="steps">
+    <li><b>1</b><span>Pick your days</span></li>
+    <li><b>2</b><span>Your watch proves it</span></li>
+    <li><b>3</b><span>Miss a day, pay the crew</span></li>
+  </ol>
+</div>
+
+<div class="wrap">
   <section class="row">
-    <div class="copy"><h2>You set the terms.</h2>
+    <div class="copy"><span class="eyebrow">Step 1</span><h2>You set the terms.</h2>
       <p>Name the crew, pick your days, and agree on what a missed workout costs. Perfect weeks split the pot.</p></div>
     <div class="show two"><span class="blob b-mustard"></span><img loading="lazy" decoding="async" src="shots/08-commit-sheet-days.q.jpg" alt="Choosing your days"><img loading="lazy" decoding="async" src="shots/06-create-crew-contract.q.jpg" alt="Setting the stakes"></div>
   </section>
 
   <section class="row">
-    <div class="copy"><h2>No screenshots. No honor system.</h2>
+    <div class="copy"><span class="eyebrow">Step 2</span><h2>No screenshots. No honor system.</h2>
       <p>Finish a real workout and it flows in from Apple Health and turns the day green. Apple Watch, Garmin, anything that records. Typed in workouts never count.</p></div>
-    <div class="show two"><span class="blob b-terra"></span><img loading="lazy" decoding="async" src="shots/p4-chat.q.jpg" alt="Verified workout cards landing in the crew chat"><img loading="lazy" decoding="async" src="shots/21-apple-health-ask.q.jpg" alt="Connecting Apple Health"></div>
+    <div class="show two"><span class="blob b-terra"></span><img loading="lazy" decoding="async" src="shots/p4-home.q.jpg" alt="A verified run turns the day green in the crew chat"><img loading="lazy" decoding="async" src="shots/21-apple-health-ask.q.jpg" alt="Connecting Apple Health"></div>
   </section>
 
   <section class="row">
-    <div class="copy"><h2>Then the week settles up.</h2>
+    <div class="copy"><span class="eyebrow">Step 3</span><h2>Then the week settles up.</h2>
       <p>A recap shows who kept their word, who owes, and the streaks on the line. One tap pays the crew on Venmo.</p></div>
-    <div class="show two"><span class="blob b-sage"></span><img loading="lazy" decoding="async" src="shots/p4-details1.q.jpg" alt="Each member's week, streak and belt"><img loading="lazy" decoding="async" src="shots/23-ledger-venmo-settle.q.jpg" alt="Who owes whom, with a Settle button"></div>
+    <div class="show two"><span class="blob b-sage"></span><img loading="lazy" decoding="async" src="shots/23-ledger-venmo-settle.q.jpg" alt="Who owes whom, with a Settle button"><img loading="lazy" decoding="async" src="shots/p4-details1.q.jpg" alt="Each member's week, streak and belt"></div>
   </section>
 </div>
 
