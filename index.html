@@ -56,7 +56,8 @@ a{color:inherit}
 
 .more{padding:clamp(40px,6vw,70px) 0 0}
 .more h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;text-align:center;text-wrap:balance}
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 30px;margin-top:38px;padding:0;list-style:none}
+.feats{display:flex;flex-wrap:wrap;justify-content:center;gap:46px 30px;margin-top:38px;padding:0;list-style:none}
+.feats li{flex:0 0 calc((100% - 60px)/3)}
 .feats img{display:block;width:100%;max-width:250px;height:auto;margin:0 auto;border-radius:28px;border:1px solid var(--line);box-shadow:0 26px 54px -26px var(--shadow)}
 .feats h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.01em;margin-top:20px;text-align:center}
 .feats p{color:var(--ink2);font-size:15.5px;max-width:30ch;margin:.35em auto 0;text-align:center}
@@ -85,7 +86,7 @@ footer a{color:var(--sage2);text-decoration:none} footer a:hover{text-decoration
   .copy p{margin-left:auto;margin-right:auto}
   .pill{display:none}
   /* Swipe through the pictures on a phone, one and a bit at a time. */
-  .feats{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px -26px 0;padding:0 26px 34px;scrollbar-width:none}
+  .feats{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px -26px 0;padding:0 26px 34px;scrollbar-width:none}
   .feats::-webkit-scrollbar{display:none}
   .feats li{flex:0 0 72%;scroll-snap-align:center}
   .also{margin-top:22px}
@@ -126,12 +127,11 @@ footer a{color:var(--sage2);text-decoration:none} footer a:hover{text-decoration
 <div class="wrap"><section class="more">
   <h2>What else is in the app</h2>
   <ul class="feats">
-    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-lock-timer.q.jpg" alt="Lock screen with a workout due timer"><h3>A timer on your lock screen</h3></li>
-    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-lock-week.q.jpg" alt="Lock screen with the week shown as circles"><h3>Your week at a glance</h3></li>
     <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-belt.q.jpg" alt="Earning the orange belt"><h3>Belts you earn by showing up</h3></li>
     <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-reactions.q.jpg" alt="Belt and missed day cards with reactions"><h3>Cheer, or wince</h3></li>
-    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-crew.q.jpg" alt="The crew page"><h3>See how the crew is doing</h3></li>
-    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-you.q.jpg" alt="Your profile with belt and record"><h3>Your own record</h3></li>
+    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-crew.q.jpg" alt="The crew record: a square per day, with the face of who missed"><h3>See who showed up</h3></li>
+    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-you.q.jpg" alt="Your record as squares, and your resting heart rate"><h3>Your record and your heart rate</h3></li>
+    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-run.q.jpg" alt="The weekly recap with a flame and your weeks in a row"><h3>A streak worth protecting</h3></li>
   </ul>
   <ul class="also">
     <li>Photos, videos and GIFs in the chat</li>
