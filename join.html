@@ -48,7 +48,7 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(34px,8vw,4
 <div class="card">
   <span class="iconwrap"><img class="icon" src="shots/icon.png" alt="Crew"></span>
   <h1>You’re invited</h1>
-  <p class="sub" id="sub">A friend wants you in their crew, where you each pick your workout days and put a little money on showing up.</p>
+  <p class="sub" id="sub">A friend wants you in their crew, where you each pick your workout days and put a little something on showing up.</p>
 
   <div class="live" id="live" aria-live="polite">
     <div class="run" id="run"></div>
@@ -114,8 +114,10 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(34px,8vw,4
           row.appendChild(days);
           mates.appendChild(row);
         });
-        var money = d.stakeCents > 0 ? '$' + Math.round(d.stakeCents / 100) + ' a missed day' : 'No money, just your word';
-        document.getElementById('terms').textContent = money + ' · ' + Math.round(d.minDurationS / 60) + ' minute workouts';
+        // What a missed day costs: money, or the crew's own favour.
+        var cost = d.stakeCents > 0 ? '$' + Math.round(d.stakeCents / 100) + ' a missed day'
+          : (d.favour ? 'A missed day costs ' + d.favour : '');
+        document.getElementById('terms').textContent = (cost ? cost + ' · ' : '') + Math.round(d.minDurationS / 60) + ' minute workouts';
         document.getElementById('live').className = 'live on';
       })
       .catch(function () {});
