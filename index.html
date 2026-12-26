@@ -91,6 +91,19 @@ footer a{color:var(--sage2);text-decoration:none} footer a:hover{text-decoration
   .feats li{flex:0 0 72%;scroll-snap-align:center}
   .also{margin-top:22px}
 }
+/* Gentle motion: pictures rise in as they scroll into view, the soft
+   shapes behind them drift. Off for anyone who asked for less motion. */
+@media (prefers-reduced-motion:no-preference){
+  .rise{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rise.in{opacity:1;transform:none}
+  .show.two img:nth-of-type(2).rise{transition-delay:.12s}
+  .feats li:nth-child(3n+2).rise{transition-delay:.08s}
+  .feats li:nth-child(3n).rise{transition-delay:.16s}
+  .blob{animation:drift 9s ease-in-out infinite alternate}
+  .hero .show img{animation:bob 6s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translate(-1.5%,-1%) rotate(-2deg) scale(.98)}to{transform:translate(1.5%,1.5%) rotate(3deg) scale(1.03)}}
+  @keyframes bob{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+}
 </style></head><body>
 
 <div class="wrap">
@@ -103,7 +116,7 @@ footer a{color:var(--sage2);text-decoration:none} footer a:hover{text-decoration
       <h1>Work out with your friends</h1>
       <p>Pick your workout days together, let your watch show who went, and put a little money, or a favour, on the days you skip.</p>
     </div>
-    <div class="show"><span class="blob b-sage"></span><img fetchpriority="high" decoding="async" src="shots/p4-recap.q.jpg" alt="A kept week: the stamp, your flame, and what you earned"></div>
+    <div class="show"><span class="blob b-sage"></span><img fetchpriority="high" decoding="async" src="shots/b34-review.q.jpg" alt="A kept week: the stamp, and what each person gets or owes"></div>
   </section>
 </div>
 
@@ -120,19 +133,18 @@ footer a{color:var(--sage2);text-decoration:none} footer a:hover{text-decoration
 
   <section class="row">
     <div class="copy"><span class="eyebrow">Step 3</span><h2>Settle up on Sunday</h2></div>
-    <div class="show two"><span class="blob b-sage"></span><img loading="lazy" decoding="async" src="shots/23-ledger-venmo-settle.q.jpg" alt="Who owes whom, with a Settle button"><img loading="lazy" decoding="async" src="shots/p4-details1.q.jpg" alt="Each member's week, streak and belt"></div>
+    <div class="show two"><span class="blob b-sage"></span><img loading="lazy" decoding="async" src="shots/23-ledger-venmo-settle.q.jpg" alt="Who owes whom, with a Settle button"><img loading="lazy" decoding="async" src="shots/b34-crew.q.jpg" alt="Your crew's page: the tower and everyone's week"></div>
   </section>
 </div>
 
 <div class="wrap"><section class="more">
   <h2>What else is in the app</h2>
   <ul class="feats">
-    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-belt.q.jpg" alt="Earning the orange belt"><h3>Belts you earn by showing up</h3></li>
+    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/b34-tower.q.jpg" alt="The crew's tower: one block for every workout"><h3>Build a tower together</h3></li>
     <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-gif.q.jpg" alt="GIF search in the chat: a grid of animals working out"><h3>GIFs for every mood</h3></li>
-    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-crew.q.jpg" alt="A crewmate's page: their week, their belt and their workout photos"><h3>See who showed up</h3></li>
-    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-you.q.jpg" alt="Your record: a year of weeks on one wall, green when you kept it"><h3>Your record, week by week</h3></li>
-    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-health.q.jpg" alt="Heart, lungs and strength, each with a bar showing where you rank"><h3>See where your fitness ranks</h3></li>
-    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/p6-run.q.jpg" alt="The workout countdown with your flame and weeks in a row"><h3>A streak worth protecting</h3></li>
+    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/b34-route.q.jpg" alt="A run in the chat with its route on a small map"><h3>Runs show their route</h3></li>
+    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/b34-you.q.jpg" alt="Your record as a month calendar, and heart, lungs and strength with where you rank"><h3>Your record and your fitness</h3></li>
+    <li><img loading="lazy" decoding="async" width="800" height="1739" src="shots/b34-towers.q.jpg" alt="Every tower the crew has built, side by side"><h3>Miss a day and it falls</h3></li>
   </ul>
   <ul class="also">
     <li>Photos and videos in the chat</li>
@@ -159,4 +171,13 @@ footer a{color:var(--sage2);text-decoration:none} footer a:hover{text-decoration
   <span><a href="privacy.html">Privacy</a> · Not affiliated with Apple Inc.</span>
 </div></footer>
 
+<script>
+// Pictures and headings rise in once, the first time they are seen.
+(function(){
+  var els=document.querySelectorAll('.copy,.show.two img,.feats li,.more h2,.also,.end h2,.end p,.end .btns');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  els.forEach(function(el){el.classList.add('rise');io.observe(el)});
+})();
+</script>
 </body></html>
