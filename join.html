@@ -6,8 +6,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{--kept:#4E9465;--broke:#C4573F;--paper:#F4EEE1;--card:#FCF8EF;--ink:#2E251A;--ink2:#7E6F5C;--sage:#47663E;--line:rgba(46,37,26,.12);--shadow:rgba(46,37,26,.14)}
-@media (prefers-color-scheme:dark){:root{--paper:#17120C;--card:#221B13;--ink:#F1EADC;--ink2:#AB9C86;--sage:#A3C58F;--line:rgba(241,234,220,.13);--shadow:rgba(0,0,0,.45)}}
+:root{--kept:#539C6B;--broke:#A63F2B;--paper:#F4EEE1;--card:#FCF8EF;--ink:#2E251A;--ink2:#7E6F5C;--sage:#47663E;--line:rgba(46,37,26,.12);--shadow:rgba(46,37,26,.14)}
+@media (prefers-color-scheme:dark){:root{--kept:#8FD0A1;--broke:#D9765A;--paper:#17120C;--card:#221B13;--ink:#F1EADC;--ink2:#AB9C86;--sage:#A3C58F;--line:rgba(241,234,220,.13);--shadow:rgba(0,0,0,.45)}}
 *{box-sizing:border-box;margin:0}
 body{background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
 .card{max-width:440px;width:100%;text-align:center}
@@ -16,12 +16,10 @@ body{background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,sa
 .icon{width:84px;height:84px;border-radius:20px;display:block}
 h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(34px,8vw,46px);letter-spacing:-.02em;margin:.5em 0 .1em}
 .sub{color:var(--ink2);font-size:17px;max-width:30ch;margin:0 auto}
-.primary{display:block;width:100%;margin-top:28px;padding:16px;border-radius:16px;background:var(--sage);color:#fff;font-weight:600;font-size:17px;text-decoration:none;border:none;cursor:pointer}
-@media (prefers-color-scheme:dark){.primary{color:#17120C}}
+.primary{display:block;width:100%;margin-top:28px;padding:16px;border-radius:16px;background:var(--ink);color:var(--paper);font-weight:600;font-size:17px;text-decoration:none;border:none;cursor:pointer}
 .steps{text-align:left;margin:30px auto 0;max-width:360px;display:flex;flex-direction:column;gap:16px}
 .step{display:flex;gap:14px;align-items:flex-start}
-.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--sage);color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center}
-@media (prefers-color-scheme:dark){.num{color:#17120C}}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center}
 .step b{font-weight:600}
 .step p{color:var(--ink2);font-size:14px;margin-top:2px}
 .codewrap{margin-top:12px;padding:14px;border-radius:14px;background:var(--card);border:1px dashed var(--line)}
@@ -43,17 +41,25 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(34px,8vw,4
 .d.off{width:5px;height:5px;margin:0 5.5px;border:none;background:var(--line)}
 .terms{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
 .foot{margin-top:34px;font-size:13px;color:var(--ink2)}
-.foot a{color:var(--sage)}
+.foot a{color:var(--ink)}
+.run{justify-content:space-between;align-items:flex-end}
+.stack{display:flex;flex-direction:column-reverse;gap:2px;align-items:center}
+.blk{width:44px;height:9px;border-radius:3px;border:1.5px solid var(--ink)}
+.blk:nth-child(even){transform:translateX(3px)}
+.blk:nth-child(3n){transform:translateX(-3px)}
+.asks{list-style:none;padding:0;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;display:flex;flex-direction:column;gap:7px}
+.asks li::before{content:"✓";margin-right:8px;color:var(--ink2)}
 </style></head><body>
 <div class="card">
   <span class="iconwrap"><img class="icon" src="shots/icon.png" alt="Crew"></span>
   <h1>You’re invited</h1>
-  <p class="sub" id="sub">A friend wants you in their crew, where you each pick your workout days and put a little something on showing up.</p>
+  <p class="sub" id="sub">A friend wants you in their crew. You each pick your workout days, every workout adds a block to your tower, and a missed day brings it down.</p>
 
   <div class="live" id="live" aria-live="polite">
     <div class="run" id="run"></div>
     <div id="mates"></div>
     <div class="terms" id="terms"></div>
+    <ul class="asks" id="asks"></ul>
   </div>
 
   <a class="primary" id="open" href="#">Open in Crew</a>
@@ -93,18 +99,36 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(34px,8vw,4
         document.querySelector('h1').textContent = d.crew.name;
         document.getElementById('sub').textContent = d.full
           ? 'This crew is full right now. Ask your friend to tell you when a spot opens.'
-          : 'You’re invited. Here is how their week is going.';
+          : ((d.inviter && d.inviter.name) ? d.inviter.name + ' invited you.' : 'You’re invited.')
+            + ' Every workout adds a block to the tower. A missed day brings it down.';
+        var tints = ['#7B8753', '#9C82BC', '#D18754', '#84AAA4', '#D09EA7', '#96BE9D', '#A6BFD6', '#DEC17B'];
+        // The tower they would be building: its height, and a few of its blocks.
         var run = document.getElementById('run');
-        if (d.crew.streak > 0) {
-          run.appendChild(el('span', null, '🔥 ' + d.crew.streak));
-          run.appendChild(el('small', null, d.crew.streak === 1 ? 'week together' : 'weeks together'));
+        if (d.tower && d.tower.height > 0) {
+          var tall = el('div');
+          tall.appendChild(el('span', null, String(d.tower.height)));
+          tall.appendChild(el('small', null, d.tower.height === 1 ? ' block' : ' blocks'));
+          run.appendChild(tall);
+          var stack = el('div', 'stack');
+          for (var b = 0; b < Math.min(d.tower.height, 7); b++) {
+            var blk = el('span', 'blk');
+            blk.style.background = tints[b % Math.max(1, Math.min((d.members || []).length, tints.length))];
+            stack.appendChild(blk);
+          }
+          run.appendChild(stack);
         }
-        var tints = ['#E7B98F', '#C9B6E4', '#A9CDB0', '#E3C36B', '#E4A7B3', '#9FC3E6'];
         var mates = document.getElementById('mates');
         (d.members || []).slice(0, 10).forEach(function (m, i) {
           var row = el('div', 'mate');
           var face = el('span', 'face', (m.first || '?').charAt(0).toUpperCase());
           face.style.background = tints[i % tints.length];
+          // A photo, when they have one (a drawn character keeps its initial).
+          if (/^[A-Za-z0-9_-]{10,40}$/.test(m.avatarKey || '')) {
+            face.textContent = '';
+            face.style.backgroundImage = 'url(https://crew-server.fly.dev/v1/uploads/' + m.avatarKey + ')';
+            face.style.backgroundSize = 'cover';
+            face.style.backgroundPosition = 'center';
+          }
           row.appendChild(face);
           row.appendChild(el('span', 'who', m.first || ''));
           var days = el('span', 'days');
@@ -117,7 +141,16 @@ h1{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:clamp(34px,8vw,4
         // What a missed day costs: money, or the crew's own favour.
         var cost = d.stakeCents > 0 ? '$' + Math.round(d.stakeCents / 100) + ' a missed day'
           : (d.favour ? 'A missed day costs ' + d.favour : '');
-        document.getElementById('terms').textContent = (cost ? cost + ' · ' : '') + Math.round(d.minDurationS / 60) + ' minute workouts';
+        document.getElementById('terms').textContent = (cost ? cost + ' · ' : '')
+          + (d.firstWeekFree && cost ? 'first week free · ' : '') + Math.round(d.minDurationS / 60) + ' minute workouts';
+        // What stops a friend from joining, answered before they ask.
+        var asks = document.getElementById('asks');
+        var answers = [];
+        if (d.stakeCents > 0) answers.push('Your crew can swap money for a favour');
+        answers.push('Knock the tower down and you can rebuild it that week');
+        answers.push('Only your crew sees your workouts');
+        answers.push('Needs an iPhone, for now');
+        answers.forEach(function (text) { asks.appendChild(el('li', null, text)); });
         document.getElementById('live').className = 'live on';
       })
       .catch(function () {});
